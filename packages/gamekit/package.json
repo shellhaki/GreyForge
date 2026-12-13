@@ -1,0 +1,17 @@
+{
+  "name": "@greyforge/gamekit",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/src/index.d.ts",
+  "scripts": {
+    "build": "bun build ./src/index.ts --outdir ./dist --format esm --packages external && tsc -p tsconfig.json --emitDeclarationOnly --outDir dist",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "bun test --pass-with-no-tests --path-ignore-patterns '**/*.network.test.ts'",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@greyforge/gamespec": "workspace:*",
+    "phaser": "^4.3.0"
+  }
+}
