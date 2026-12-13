@@ -1,0 +1,11 @@
+{
+  "viewport": { "width": 800, "height": 600 },
+  "steps": [
+    { "do": "wait", "ms": 1500 },
+    { "do": "evalState", "name": "before" },
+    { "do": "press", "key": "D", "holdMs": 500 },
+    { "do": "evalState", "name": "after" },
+    { "do": "screenshot", "name": "moved-right" }
+  ],
+  "expect": [{ "kind": "noConsoleErrors" }, { "kind": "stateChanged", "path": "playerX" }]
+}
