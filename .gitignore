@@ -1,0 +1,6 @@
+node_modules/
+dist/
+coverage/
+.greyforge/
+*.log
+.DS_Store
