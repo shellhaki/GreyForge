@@ -1,5 +1,6 @@
 export * from "./asset-registry.js";
 export * from "./find.js";
+export * from "./optimise.js";
 export * from "./registry.js";
 export * from "./tool.js";
 export * from "./validate/audio.js";
