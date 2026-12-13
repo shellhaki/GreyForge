@@ -7,10 +7,14 @@
     "build": "bun --filter '*' build",
     "typecheck": "bun --filter '*' typecheck",
     "test": "bun --filter '*' test",
+    "test:network": "bun test .network.",
     "lint": "bun --filter '*' lint"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "bun-types": "^1.4.5",
-    "typescript": "^7.0.2"
+    "eslint": "^10.17.0",
+    "typescript": "6",
+    "typescript-eslint": "^8.75.0"
   }
 }
