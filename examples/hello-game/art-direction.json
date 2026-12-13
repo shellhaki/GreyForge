@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "style": "flat vector minimalism",
+  "palette": ["#0f1420", "#35d0ff", "#ffd23f", "#ffffff"],
+  "lighting": "flat fills, no shading or gradients",
+  "referenceImages": [],
+  "approvedAssets": [],
+  "constraints": ["solid fills only", "no external image assets — draw everything with graphics"]
+}

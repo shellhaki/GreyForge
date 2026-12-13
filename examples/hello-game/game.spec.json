@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "hello-game",
+  "title": "Hello Game",
+  "concept": "Steer a square with WASD. Collect every dot to raise your score.",
+  "engine": "phaser",
+  "viewport": { "width": 800, "height": 600, "scaleMode": "fit" },
+  "coreLoop": ["move with WASD", "touch a dot to collect it", "watch the score rise"],
+  "controls": [
+    { "action": "moveUp", "inputs": ["W", "ArrowUp"] },
+    { "action": "moveDown", "inputs": ["S", "ArrowDown"] },
+    { "action": "moveLeft", "inputs": ["A", "ArrowLeft"] },
+    { "action": "moveRight", "inputs": ["D", "ArrowRight"] }
+  ],
+  "entities": [
+    { "id": "player", "kind": "player", "components": ["mover", "collector"] },
+    { "id": "dot", "kind": "resource", "components": ["collectable"] }
+  ],
+  "mechanics": [
+    {
+      "id": "collect",
+      "description": "Touching a dot removes it and adds one to the score.",
+      "parameters": { "pointsPerDot": 1 }
+    }
+  ],
+  "systems": [
+    {
+      "id": "scoring",
+      "description": "Adds points when dots are collected.",
+      "reads": ["dots"],
+      "writes": ["score"]
+    }
+  ],
+  "scenes": [{ "id": "main", "purpose": "The single playfield.", "entities": ["player", "dot"] }],
+  "assetRequirements": [],
+  "artDirectionRef": "./art-direction.json",
+  "performance": { "targetFps": 60, "maxBundleKb": 512 },
+  "tests": [
+    {
+      "id": "move-right",
+      "description": "Holding D moves the player right.",
+      "steps": [
+        { "do": "wait", "ms": 500 },
+        { "do": "press", "key": "D", "holdMs": 500 },
+        { "do": "evalState", "name": "after" },
+        { "do": "screenshot", "name": "moved-right" }
+      ],
+      "expect": [{ "kind": "noConsoleErrors" }, { "kind": "stateChanged", "path": "playerX" }]
+    }
+  ]
+}

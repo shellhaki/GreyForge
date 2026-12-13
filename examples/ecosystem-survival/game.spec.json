@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "id": "ecosystem-survival",
+  "title": "Ecosystem Survival",
+  "concept": "Survive in a procedural forest where fire spreads through vegetation, water blocks the flames, shifting weather changes the odds, and wildlife flees danger. Eat, drink and adapt as the ecosystem reacts around you.",
+  "engine": "phaser",
+  "viewport": { "width": 1280, "height": 720, "scaleMode": "fit" },
+  "coreLoop": [
+    "explore the forest",
+    "gather wood, water and food",
+    "manage hunger and thirst",
+    "escape or contain wildfire"
+  ],
+  "controls": [
+    { "action": "moveUp", "inputs": ["W", "ArrowUp"] },
+    { "action": "moveDown", "inputs": ["S", "ArrowDown"] },
+    { "action": "moveLeft", "inputs": ["A", "ArrowLeft"] },
+    { "action": "moveRight", "inputs": ["D", "ArrowRight"] },
+    { "action": "interact", "inputs": ["E", "Space"] }
+  ],
+  "entities": [
+    { "id": "player", "kind": "player", "components": ["mover", "collector", "survival"], "assetRef": "player-sprite" },
+    { "id": "deer", "kind": "npc", "components": ["wanderer", "flees-fire"], "assetRef": "deer-sprite" },
+    { "id": "rabbit", "kind": "npc", "components": ["wanderer", "flees-fire"], "assetRef": "rabbit-sprite" },
+    { "id": "tree", "kind": "resource", "components": ["choppable", "flammable"], "assetRef": "tree-sprite" },
+    { "id": "berry-bush", "kind": "resource", "components": ["harvestable", "flammable"], "assetRef": "bush-sprite" },
+    { "id": "water", "kind": "tile", "components": ["blocks-fire", "drinkable"], "assetRef": "water-tile" },
+    { "id": "fire", "kind": "hazard", "components": ["spreading", "damaging"], "assetRef": "fire-effect" },
+    { "id": "grass", "kind": "tile", "components": ["flammable", "ground"], "assetRef": "grass-tile" }
+  ],
+  "mechanics": [
+    {
+      "id": "hunger",
+      "description": "Hunger rises over time; eating berries lowers it. Starving drains health.",
+      "parameters": { "ratePerSecond": 0.2, "berryValue": 25, "starveHealthDrain": 1 }
+    },
+    {
+      "id": "thirst",
+      "description": "Thirst rises over time and faster in dry weather; drinking lowers it.",
+      "parameters": { "ratePerSecond": 0.3, "dryMultiplier": 1.8, "drinkValue": 40 }
+    },
+    {
+      "id": "fire-spread",
+      "description": "Burning vegetation ignites flammable neighbours on a tick unless blocked by water.",
+      "parameters": { "tickMs": 500, "spreadChance": 0.3, "rainChanceMultiplier": 0.2 }
+    },
+    {
+      "id": "gather-wood",
+      "description": "Interacting with a tree collects wood and eventually removes the tree.",
+      "parameters": { "woodPerTree": 3, "workTicks": 4 }
+    },
+    {
+      "id": "gather-food",
+      "description": "Interacting with a berry bush collects berries.",
+      "parameters": { "berriesPerBush": 2, "respawnSeconds": 60 }
+    }
+  ],
+  "systems": [
+    {
+      "id": "fire",
+      "description": "Fire spreads along flammable vegetation each tick and dies out without fuel; water tiles block it.",
+      "reads": ["vegetation", "water", "weather", "burning"],
+      "writes": ["burning", "vegetation"]
+    },
+    {
+      "id": "water",
+      "description": "Water tiles block fire spread and let the player drink to lower thirst.",
+      "reads": ["water", "fire", "thirst"],
+      "writes": ["fire", "thirst"]
+    },
+    {
+      "id": "weather",
+      "description": "Rain slows fire spread and refills water; dry spells raise thirst and fire risk.",
+      "reads": ["weather", "fire", "water"],
+      "writes": ["fire-spread", "thirst", "water"]
+    },
+    {
+      "id": "wildlife",
+      "description": "Animals wander the forest, flee from nearby fire and seek water when thirsty.",
+      "reads": ["animals", "fire", "water"],
+      "writes": ["animals"]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "forest",
+      "purpose": "The procedural forest playfield.",
+      "entities": ["player", "deer", "rabbit", "tree", "berry-bush", "water", "fire", "grass"]
+    }
+  ],
+  "assetRequirements": [
+    {
+      "id": "player-sprite",
+      "type": "spritesheet",
+      "description": "Top-down survivor with walk frames in four directions.",
+      "constraints": { "frameSize": [32, 32], "maxTextureSize": 512, "formats": ["png", "webp"] }
+    },
+    {
+      "id": "deer-sprite",
+      "type": "spritesheet",
+      "description": "Deer with idle and walk frames.",
+      "constraints": { "frameSize": [48, 32], "maxTextureSize": 512, "formats": ["png", "webp"] }
+    },
+    {
+      "id": "rabbit-sprite",
+      "type": "sprite",
+      "description": "Small rabbit, single frame with hop squash handled in code.",
+      "constraints": { "maxTextureSize": 64, "formats": ["png", "webp"] }
+    },
+    {
+      "id": "tree-sprite",
+      "type": "sprite",
+      "description": "Round-canopy tree with visible trunk for chopping feedback.",
+      "constraints": { "maxTextureSize": 128, "formats": ["png", "webp"] }
+    },
+    {
+      "id": "bush-sprite",
+      "type": "sprite",
+      "description": "Berry bush with red berries that disappear when harvested.",
+      "constraints": { "maxTextureSize": 64, "formats": ["png", "webp"] }
+    },
+    {
+      "id": "water-tile",
+      "type": "tileset",
+      "description": "Animated water tiles with shore edges.",
+      "constraints": { "frameSize": [32, 32], "maxTextureSize": 512, "formats": ["png", "webp"] }
+    },
+    {
+      "id": "grass-tile",
+      "type": "tileset",
+      "description": "Grassy ground tiles with dry and lush variants.",
+      "constraints": { "frameSize": [32, 32], "maxTextureSize": 512, "formats": ["png", "webp"] }
+    },
+    {
+      "id": "fire-effect",
+      "type": "spritesheet",
+      "description": "Looping flame animation with ember particles.",
+      "constraints": { "frameSize": [32, 32], "maxTextureSize": 256, "formats": ["png", "webp"] }
+    }
+  ],
+  "artDirectionRef": "./art-direction.json",
+  "performance": { "targetFps": 60, "maxBundleKb": 2048 },
+  "tests": [
+    {
+      "id": "world-loads",
+      "description": "The forest generates and renders without errors.",
+      "steps": [
+        { "do": "wait", "ms": 1000 },
+        { "do": "screenshot", "name": "forest" }
+      ],
+      "expect": [{ "kind": "noConsoleErrors" }]
+    },
+    {
+      "id": "player-moves",
+      "description": "Holding D moves the player.",
+      "steps": [
+        { "do": "wait", "ms": 500 },
+        { "do": "press", "key": "D", "holdMs": 500 },
+        { "do": "evalState", "name": "after" }
+      ],
+      "expect": [{ "kind": "stateChanged", "path": "playerX" }]
+    }
+  ]
+}

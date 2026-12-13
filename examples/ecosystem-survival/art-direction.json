@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "style": "cozy painterly top-down 2D",
+  "palette": ["#1d3a24", "#3f7a3a", "#8fce62", "#e8d44d", "#7a4a21", "#4a90d9", "#e8641e", "#f5f0e1"],
+  "lighting": "soft daylight with warm fire glow at night",
+  "geometryStyle": "rounded chunky shapes",
+  "referenceImages": [],
+  "approvedAssets": [],
+  "constraints": ["readable at 32px tile size", "fire must read clearly against green"]
+}
