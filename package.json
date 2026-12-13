@@ -6,9 +6,10 @@
   "scripts": {
     "build": "bun --filter '*' build",
     "typecheck": "bun --filter '*' typecheck",
-    "test": "bun --filter '*' test",
+    "test": "bun test --pass-with-no-tests --path-ignore-patterns '**/*.network.test.ts' ./test && bun --filter '*' test",
     "test:network": "bun test .network.",
-    "lint": "bun --filter '*' lint"
+    "lint": "bun --filter '*' lint",
+    "check:deps": "bun scripts/check-deps.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
