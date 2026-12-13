@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Keys fixture</title>
+  </head>
+  <body>
+    <div id="last">none</div>
+    <script>
+      window.__codes = [];
+      document.addEventListener("keydown", (event) => {
+        document.getElementById("last").textContent = event.code;
+        window.__codes.push(event.code);
+      });
+      document.addEventListener("click", (event) => {
+        document.getElementById("last").textContent = `click:${event.clientX},${event.clientY}`;
+      });
+    </script>
+  </body>
+</html>
