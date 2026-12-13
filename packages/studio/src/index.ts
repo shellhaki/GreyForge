@@ -1,3 +1,4 @@
+export * from "./adapters/polyhaven.js";
 export * from "./asset-registry.js";
 export * from "./find.js";
 export * from "./optimise.js";
