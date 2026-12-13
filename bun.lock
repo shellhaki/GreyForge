@@ -47,6 +47,14 @@
         "zod": "^4.6.7",
       },
     },
+    "packages/studio": {
+      "name": "@greyforge/studio",
+      "version": "0.1.0",
+      "dependencies": {
+        "@greyforge/gamespec": "workspace:*",
+        "zod": "^4.6.7",
+      },
+    },
   },
   "packages": {
     "@cacheable/memory": ["@cacheable/memory@2.2.0", "", { "dependencies": { "@cacheable/utils": "^2.5.0", "@keyv/bigmap": "^1.3.1", "hookified": "^1.15.1", "keyv": "^5.6.0" } }, "sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ=="],
@@ -74,6 +82,8 @@
     "@greyforge/gamelab": ["@greyforge/gamelab@workspace:packages/gamelab"],
 
     "@greyforge/gamespec": ["@greyforge/gamespec@workspace:packages/gamespec"],
+
+    "@greyforge/studio": ["@greyforge/studio@workspace:packages/studio"],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 
