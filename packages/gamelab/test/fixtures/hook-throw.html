@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Throwing hook fixture</title>
+  </head>
+  <body>
+    <script>
+      window.__greyforge = {
+        ready: true,
+        getState: () => {
+          throw new Error("state boom");
+        },
+      };
+    </script>
+  </body>
+</html>

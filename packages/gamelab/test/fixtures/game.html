@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mini game fixture</title>
+  </head>
+  <body>
+    <div id="pos">0</div>
+    <script>
+      window.__greyforge = {
+        ready: true,
+        getState: () => ({
+          x: Number(document.getElementById("pos").textContent),
+          nested: { v: 1 },
+        }),
+      };
+      document.addEventListener("keydown", (event) => {
+        if (event.code === "KeyD") {
+          const el = document.getElementById("pos");
+          el.textContent = String(Number(el.textContent) + 1);
+        }
+      });
+    </script>
+  </body>
+</html>
